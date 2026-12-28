@@ -1036,14 +1036,6 @@ async def mobile_page():
     with open(html_path, "r") as f:
         return HTMLResponse(content=f.read())
 
-@app.get("/calculator", response_class=HTMLResponse)
-async def calculator_page():
-    html_path = os.path.join(BASE_DIR, "static", "evb_prognosis_complete.html")
-    if os.path.exists(html_path):
-        with open(html_path, "r") as f:
-            return HTMLResponse(content=f.read())
-    return HTMLResponse(content="<h1>File not found</h1>", status_code=404)
-
 # JSON API endpoints for mobile/external consumers
 @app.get("/api/global-shap")
 async def api_global_shap():

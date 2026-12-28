@@ -26,8 +26,7 @@ evb-brazil/
 │   └── isotonic_calibration.json
 └── static/
     ├── index.html           ← Landing page (device detection)
-    ├── evb_prognosis_mobile.html   ← Mobile-optimized calculator
-    └── evb_prognosis_complete.html ← Desktop standalone calculator
+    └── evb_prognosis_mobile.html   ← Mobile-optimized calculator
 ```
 
 ## Features
