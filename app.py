@@ -572,10 +572,6 @@ def predict_patient_outcome(
     
     patient_shap, base_value = compute_patient_shap(processed)
     
-    confidence_margin = 0.15
-    ci_lower = max(0, probability - confidence_margin)
-    ci_upper = min(1, probability + confidence_margin)
-    
     meld = calculate_meld(total_bilirrubin, inr, creatinine)
     meld_na = calculate_meld_na(total_bilirrubin, inr, creatinine, sodium)
     child_pugh, cp_class = calculate_child_pugh(total_bilirrubin, albumin, inr, ascitis)
@@ -594,12 +590,12 @@ def predict_patient_outcome(
     ml_output = f"""
 <div style="text-align:center; padding:10px 0;">
 <div style="font-size:48px; font-weight:800; background: linear-gradient(135deg, {risk_bar_color}, #fff); -webkit-background-clip:text; -webkit-text-fill-color:transparent; letter-spacing:2px;">{pct:.1f}%</div>
-<div style="font-size:14px; color:#9ba1a6; margin-top:4px;">1-Year Mortality Probability</div>
+<div style="font-size:14px; color:#9ba1a6; margin-top:4px;">Estimated 1-Year Mortality Risk</div>
 <div style="margin:12px auto; width:80%; height:8px; background:rgba(255,255,255,0.1); border-radius:4px; overflow:hidden;">
 <div style="width:{bar_width}%; height:100%; background:linear-gradient(90deg, #00e5a0, {risk_bar_color}); border-radius:4px; transition:width 0.5s;"></div>
 </div>
 <div style="display:inline-block; padding:6px 20px; border-radius:20px; background:{risk_bar_color}22; border:1px solid {risk_bar_color}; color:{risk_bar_color}; font-weight:700; font-size:13px; letter-spacing:1px;">{risk_icon} {risk_category}</div>
-<div style="color:#9ba1a6; font-size:12px; margin-top:8px;">95% CI: {ci_lower:.1%} - {ci_upper:.1%}</div>
+<div style="color:#9ba1a6; font-size:12px; margin-top:8px;">No validated confidence interval is available for this individual estimate.</div>
 <div style="color:#9ba1a6; font-size:12px;">Predicted: {"Death within 1 year" if prediction == 1 else "Survival beyond 1 year"}</div>
 <div style="color:#687076; font-size:10px; margin-top:4px;">Engine: {inference_engine}</div>
 </div>
