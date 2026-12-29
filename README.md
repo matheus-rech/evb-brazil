@@ -36,7 +36,7 @@ evb-brazil/
 - **5-fold ONNX ensemble** with isotonic calibration for well-calibrated probability estimates
 - **34 clinical features**: demographics, lab values, medications, endoscopic findings
 - **Traditional scores**: MELD, MELD-Na, Child-Pugh, ALBI computed alongside ML prediction
-- **Confidence intervals** via bootstrap across fold predictions
+- **Individual risk estimates** are point estimates. No validated patient-specific confidence interval is available. Confidence intervals for validation AUC describe model discrimination across a cohort.
 
 ### Explainability
 
