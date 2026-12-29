@@ -595,7 +595,6 @@ def predict_patient_outcome(
 <div style="width:{bar_width}%; height:100%; background:linear-gradient(90deg, #00e5a0, {risk_bar_color}); border-radius:4px; transition:width 0.5s;"></div>
 </div>
 <div style="display:inline-block; padding:6px 20px; border-radius:20px; background:{risk_bar_color}22; border:1px solid {risk_bar_color}; color:{risk_bar_color}; font-weight:700; font-size:13px; letter-spacing:1px;">{risk_icon} {risk_category}</div>
-<div style="color:#9ba1a6; font-size:12px; margin-top:8px;">No validated confidence interval is available for this individual estimate.</div>
 <div style="color:#9ba1a6; font-size:12px;">Predicted: {"Death within 1 year" if prediction == 1 else "Survival beyond 1 year"}</div>
 <div style="color:#687076; font-size:10px; margin-top:4px;">Engine: {inference_engine}</div>
 </div>
